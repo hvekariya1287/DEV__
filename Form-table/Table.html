@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Form with Editable Table</title>
+    <style>
+        body {
+            font-family: Arial;
+            padding: 20px;
+        }
+        input {
+            margin: 5px;
+            padding: 5px;
+        }
+        table {
+            width: 70%;
+            margin-top: 20px;
+            border-collapse: collapse;
+        }
+        table, th, td {
+            border: 1px solid black;
+        }
+        th, td {
+            padding: 10px;
+            text-align: center;
+        }
+        button {
+            padding: 5px 10px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Form Input</h2>
+
+<!-- Input Form -->
+Name: <input type="text" id="name"><br>
+Age: <input type="number" id="age"><br>
+City: <input type="text" id="city"><br>
+Email: <input type="email" id="email"><br>
+
+<button onclick="submitData()">Submit</button>
+
+<!-- Data Table -->
+<table id="dataTable">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Age</th>
+            <th>City</th>
+            <th>Email</th>
+            <th>Edit</th>
+        </tr>
+    </thead>
+    <tbody></tbody>
+</table>
+
+<script>
+let editIndex = -1; // to check if editing or adding new row
+
+function submitData() {
+    let name = document.getElementById("name").value;
+    let age = document.getElementById("age").value;
+    let city = document.getElementById("city").value;
+    let email = document.getElementById("email").value;
+
+    if (!name || !age || !city || !email) {
+        alert("Please fill all fields!");
+        return;
+    }
+
+    let table = document.getElementById("dataTable").getElementsByTagName('tbody')[0];
+
+    if (editIndex === -1) {
+        // ---------- ADD NEW ROW ----------
+        let newRow = table.insertRow();
+
+        newRow.insertCell(0).innerHTML = name;
+        newRow.insertCell(1).innerHTML = age;
+        newRow.insertCell(2).innerHTML = city;
+        newRow.insertCell(3).innerHTML = email;
+        newRow.insertCell(4).innerHTML = `<button onclick="editRow(this)">Edit</button>`;
+    } else {
+        // ---------- UPDATE EXISTING ROW ----------
+        let row = table.rows[editIndex];
+        row.cells[0].innerHTML = name;
+        row.cells[1].innerHTML = age;
+        row.cells[2].innerHTML = city;
+        row.cells[3].innerHTML = email;
+
+        editIndex = -1; // reset after editing
+    }
+
+    // Clear input fields
+    document.getElementById("name").value = "";
+    document.getElementById("age").value = "";
+    document.getElementById("city").value = "";
+    document.getElementById("email").value = "";
+}
+
+function editRow(button) {
+    let row = button.parentNode.parentNode;
+    editIndex = row.rowIndex - 1; // save index for updating later
+
+    document.getElementById("name").value = row.cells[0].innerHTML;
+    document.getElementById("age").value = row.cells[1].innerHTML;
+    document.getElementById("city").value = row.cells[2].innerHTML;
+    document.getElementById("email").value = row.cells[3].innerHTML;
+}
+</script>
+
+</body>
+</html>

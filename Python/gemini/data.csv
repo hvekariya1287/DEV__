@@ -1,0 +1,13 @@
+id,name,age,salary,department,performance_score
+1,Alice,25,50000,IT,8.5
+2,Bob,30,60000,Sales,7.2
+3,Charlie,35,70000,IT,9.1
+4,David,40,85000,HR,6.5
+5,Eve,28,52000,IT,8.0
+6,Frank,45,95000,Sales,8.8
+7,Grace,23,48000,Marketing,7.9
+8,Heidi,31,,HR,7.4
+9,Ivan,29,54000,Marketing,8.2
+10,Judy,50,110000,Sales,9.5
+11,Karl,34,68000,IT,
+12,Linda,38,76000,Marketing,7.1

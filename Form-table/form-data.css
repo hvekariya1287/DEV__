@@ -1,0 +1,80 @@
+body {
+    background-image: linear-gradient(to right, #434343 0%, black 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 50px;
+    height: 100vh;
+}
+
+.formdiv {
+    background: #434343;
+    padding: 15px;
+    display: inline-block;
+    background-image: linear-gradient(to left, #434343 0%, #111111 100%);
+    border: 1px solid #ffffff;
+    border-radius: 10px;
+}
+
+.inputdiv {
+    display: flex;
+    flex-direction: column;
+}
+
+.inputdata {
+    color: #ffffff;
+}
+
+input {
+    width: 80%;
+    height: 10px;
+    background: #777777;
+    justify-content: center;
+    display: flex;
+    padding: 15px;
+    margin: 10px;
+    border: none;
+    outline: none;
+    border-radius: 5px;
+    color: #ffffff;
+}
+
+input::placeholder {
+    color: #cecdcd;
+}
+
+/* swdrsegt */
+table {
+    margin-top: 20px;
+    width: 350px;
+    border-collapse: collapse;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(5px);
+    overflow: hidden;
+    text-align: center;
+}
+
+th {
+    background: #797979;
+    padding: 12px;
+    text-align: left;
+    font-size: 16px;
+    border-bottom: 2px solid #777777;
+    text-align: center;
+
+}
+
+td {
+    padding: 10px;
+    border-bottom: 1px solid #ffffff30;
+}
+
+tr:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.edit-btn {
+    border: none;
+    background: none;
+    color: #ffffff;
+}

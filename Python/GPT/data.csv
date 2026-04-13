@@ -1,0 +1,11 @@
+name,age,salary,department
+Alice,23,30000,IT
+Bob,35,55000,HR
+Charlie,29,42000,IT
+Diana,40,,Finance
+Ethan,31,48000,HR
+Fiona,27,38000,IT
+George,45,72000,Finance
+Hannah,34,51000,HR
+Ian,26,,IT
+Julia,38,61000,Finance
